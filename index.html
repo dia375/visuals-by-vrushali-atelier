@@ -142,10 +142,11 @@ h1,h2,h3,p{margin:0}
 .formats button:hover,.formats button[aria-pressed=true]{color:var(--cream)}
 .formats button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 .formats-bar{position:absolute;left:0;bottom:-1.5px;height:3px;background:var(--red);border-radius:2px;transition:transform .55s var(--ease),width .55s var(--ease)}
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,32px);margin-top:clamp(34px,4vw,56px);align-items:start;perspective:1600px}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.2vw,32px);margin-top:clamp(34px,4vw,56px);align-items:start;perspective:1600px}
 .reel{all:unset;cursor:pointer;display:block;position:relative;transform-style:preserve-3d}
-.reel:nth-child(2){margin-top:clamp(40px,8vw,120px)}
-.reel:nth-child(3){margin-top:clamp(20px,4vw,60px)}
+.reel:nth-child(2){margin-top:clamp(40px,7vw,110px)}
+.reel:nth-child(3){margin-top:clamp(14px,2.5vw,36px)}
+.reel:nth-child(4){margin-top:clamp(50px,9vw,140px)}
 .reel .media{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:var(--maroon);box-shadow:0 50px 100px -40px rgba(4,9,24,.7)}
 .reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .reel img:not(.fill){z-index:2;transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
@@ -161,14 +162,15 @@ h1,h2,h3,p{margin:0}
 .reel .meta{position:absolute;z-index:3;left:18px;right:18px;bottom:16px}
 .reel .meta b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(16px,1.5vw,22px);letter-spacing:-.01em}
 @media (hover:none){.reel .play{opacity:1;transform:scale(1);width:60px;height:60px;margin:-30px 0 0 -30px}}
-@media (max-width:860px){.reels{grid-template-columns:1fr 1fr}.reel:nth-child(2){margin-top:60px}.reel:nth-child(3){margin-top:0;grid-column:1/-1;width:62%;justify-self:center}}
+@media (max-width:860px){.reels{grid-template-columns:1fr 1fr}.reel:nth-child(2),.reel:nth-child(4){margin-top:50px}.reel:nth-child(3){margin-top:0}}
 @media (max-width:520px){.reels{grid-template-columns:1fr}.reel:nth-child(n){margin-top:0;width:84%;justify-self:center}}
 
 /* wide and feed: keep the whole film in view, with a soft blurred fill of itself behind */
 .reel img.fill{display:none;z-index:0;object-fit:cover;filter:blur(22px) saturate(1.15);transform:scale(1.2)}
 .reel:hover img.fill{transform:scale(1.24)}
 .reel video{z-index:1}
-.reels[data-fmt=wide] img.fill,.reels[data-fmt=feed] img.fill{display:block}
+.reels[data-fmt=wide] img.fill,.reels[data-fmt=feed] img.fill,.reel.fit img.fill{display:block}
+.reel.fit .media video,.reel.fit .media img:not(.fill){object-fit:contain}
 .reels[data-fmt=wide] .media video,.reels[data-fmt=wide] .media img:not(.fill),.reels[data-fmt=feed] .media video,.reels[data-fmt=feed] .media img:not(.fill){object-fit:contain}
 .reels[data-fmt=wide] .reel{margin-top:0}
 
@@ -253,8 +255,8 @@ h1,h2,h3,p{margin:0}
       <h2 class="display"><span class="ln"><span>One photo.</span></span><span class="ln"><span>A whole</span></span><span class="ln"><span class="acc">story.</span></span></h2>
       <p class="fx">Send us your product images. We build the light, the scenes and the pace around them, and turn them into a film.</p>
     </div>
-    <figure class="plate"><div class="floaty"><div class="frame"><video data-src="assets/video/corridor.mp4" poster="assets/video/corridor.jpg" muted loop playsinline preload="none" aria-label="Red perfume film"></video></div></div>
-      <figcaption class="cap"><span>Striding</span><span>Fragrance film</span></figcaption></figure>
+    <figure class="plate"><div class="floaty"><div class="frame"><video data-src="assets/video/molten.mp4" poster="assets/video/molten.jpg" muted loop playsinline preload="none" aria-label="Chocolate swirl rising into a chocolate city"></video></div></div>
+      <figcaption class="cap"><span>Molten</span><span>Food film</span></figcaption></figure>
   </article>
 
   <article class="ch">
@@ -262,8 +264,8 @@ h1,h2,h3,p{margin:0}
       <h2 class="display"><span class="ln"><span>Any product.</span></span><span class="ln"><span>Any idea.</span></span><span class="ln"><span class="acc">On screen.</span></span></h2>
       <p class="fx">Beauty, food, fashion, tech or services. If it can be imagined, we can create it.</p>
     </div>
-    <figure class="plate"><div class="floaty"><div class="frame"><video data-src="assets/video/crimson.mp4" poster="assets/video/crimson.jpg" muted loop playsinline preload="none" aria-label="Rose film"></video></div></div>
-      <figcaption class="cap"><span>Crimson</span><span>Concept film</span></figcaption></figure>
+    <figure class="plate"><div class="floaty"><div class="frame"><video data-src="assets/video/steaming.mp4" poster="assets/video/steaming.jpg" muted loop playsinline preload="none" aria-label="Chocolate steam train"></video></div></div>
+      <figcaption class="cap"><span>Steaming</span><span>Confectionery film</span></figcaption></figure>
   </article>
 
   <article class="ch">
@@ -271,8 +273,8 @@ h1,h2,h3,p{margin:0}
       <h2 class="display"><span class="ln"><span>Your product.</span></span><span class="ln"><span>Our creativity.</span></span><span class="ln"><span class="acc">Our story.</span></span></h2>
       <div class="ctas fx"><a class="btn btn-red mailto" href="mailto:novavisuals@gmail.com">Start a project <span class="arr">→</span></a></div>
     </div>
-    <figure class="plate"><div class="floaty"><div class="frame"><img src="assets/video/a-hd.jpg" alt="Gold perfume bottle surrounded by light"></div></div>
-      <figcaption class="cap"><span>Gilded</span><span>Still</span></figcaption></figure>
+    <figure class="plate"><div class="floaty"><div class="frame"><video data-src="assets/video/adorned.mp4" poster="assets/video/adorned.jpg" muted loop playsinline preload="none" aria-label="Model wearing emerald earrings and necklace" style="object-position:50% 40%"></video></div></div>
+      <figcaption class="cap"><span>Adorned</span><span>Jewellery film</span></figcaption></figure>
   </article>
 
   <div class="chapnav" aria-label="Scenes">
@@ -332,15 +334,20 @@ h1,h2,h3,p{margin:0}
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Gilded</b></div></div>
       </button>
-      <button class="reel rv" data-src="assets/video/corridor.mp4" data-title="Striding" aria-label="Play film: Striding">
-        <div class="media"><img class="fill" src="assets/video/corridor.jpg" alt="" aria-hidden="true" loading="lazy"><img src="assets/video/corridor.jpg" alt="" loading="lazy"><video data-src="assets/video/corridor.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+      <button class="reel rv fit" data-src="assets/video/adorned.mp4" data-title="Adorned" aria-label="Play film: Adorned">
+        <div class="media"><img class="fill" src="assets/video/adorned.jpg" alt="" aria-hidden="true" loading="lazy"><img src="assets/video/adorned.jpg" alt="" loading="lazy"><video data-src="assets/video/adorned.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <div class="meta"><b>Striding</b></div></div>
+          <div class="meta"><b>Adorned</b></div></div>
       </button>
-      <button class="reel rv" data-src="assets/video/crimson.mp4" data-title="Crimson" aria-label="Play film: Crimson">
-        <div class="media"><img class="fill" src="assets/video/crimson.jpg" alt="" aria-hidden="true" loading="lazy"><img src="assets/video/crimson.jpg" alt="" loading="lazy"><video data-src="assets/video/crimson.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+      <button class="reel rv" data-src="assets/video/molten.mp4" data-title="Molten" aria-label="Play film: Molten">
+        <div class="media"><img class="fill" src="assets/video/molten.jpg" alt="" aria-hidden="true" loading="lazy"><img src="assets/video/molten.jpg" alt="" loading="lazy"><video data-src="assets/video/molten.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <div class="meta"><b>Crimson</b></div></div>
+          <div class="meta"><b>Molten</b></div></div>
+      </button>
+      <button class="reel rv" data-src="assets/video/steaming.mp4" data-title="Steaming" aria-label="Play film: Steaming">
+        <div class="media"><img class="fill" src="assets/video/steaming.jpg" alt="" aria-hidden="true" loading="lazy"><img src="assets/video/steaming.jpg" alt="" loading="lazy"><video data-src="assets/video/steaming.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <div class="meta"><b>Steaming</b></div></div>
       </button>
     </div>
   </div>
