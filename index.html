@@ -148,8 +148,8 @@ h1,h2,h3,p{margin:0}
 .reel:nth-child(3){margin-top:clamp(20px,4vw,60px)}
 .reel .media{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:var(--maroon);box-shadow:0 50px 100px -40px rgba(4,9,24,.7)}
 .reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.reel img{z-index:1;transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
-.reel.playing img{opacity:0}
+.reel img:not(.fill){z-index:2;transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.reel.playing img:not(.fill){opacity:0}
 .reel .media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 55%,rgba(14,31,69,.8));pointer-events:none}
 .reel .shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(60% 50% at var(--mx,50%) var(--my,30%),rgba(255,250,237,.2),transparent 70%);opacity:0;transition:opacity .5s}
 .reel:hover .shine{opacity:1}
@@ -163,6 +163,14 @@ h1,h2,h3,p{margin:0}
 @media (hover:none){.reel .play{opacity:1;transform:scale(1);width:60px;height:60px;margin:-30px 0 0 -30px}}
 @media (max-width:860px){.reels{grid-template-columns:1fr 1fr}.reel:nth-child(2){margin-top:60px}.reel:nth-child(3){margin-top:0;grid-column:1/-1;width:62%;justify-self:center}}
 @media (max-width:520px){.reels{grid-template-columns:1fr}.reel:nth-child(n){margin-top:0;width:84%;justify-self:center}}
+
+/* wide and feed: keep the whole film in view, with a soft blurred fill of itself behind */
+.reel img.fill{display:none;z-index:0;object-fit:cover;filter:blur(22px) saturate(1.15);transform:scale(1.2)}
+.reel:hover img.fill{transform:scale(1.24)}
+.reel video{z-index:1}
+.reels[data-fmt=wide] img.fill,.reels[data-fmt=feed] img.fill{display:block}
+.reels[data-fmt=wide] .media video,.reels[data-fmt=wide] .media img:not(.fill),.reels[data-fmt=feed] .media video,.reels[data-fmt=feed] .media img:not(.fill){object-fit:contain}
+.reels[data-fmt=wide] .reel{margin-top:0}
 
 /* process: 3D deck */
 #process{background:var(--red);color:var(--cream);overflow:hidden}
@@ -318,19 +326,19 @@ h1,h2,h3,p{margin:0}
       <button type="button" data-fmt="feed" aria-pressed="false">1:1 Feed</button>
       <span class="formats-bar" aria-hidden="true"></span>
     </div>
-    <div class="reels">
+    <div class="reels" data-fmt="reel">
       <button class="reel rv" data-src="assets/video/a-hd.mp4" data-title="Gilded" aria-label="Play film: Gilded">
-        <div class="media"><img src="assets/video/a-hd.jpg" alt="" loading="lazy"><video data-src="assets/video/a-hd.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+        <div class="media"><img class="fill" src="assets/video/a-hd.jpg" alt="" aria-hidden="true" loading="lazy"><img src="assets/video/a-hd.jpg" alt="" loading="lazy"><video data-src="assets/video/a-hd.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Gilded</b></div></div>
       </button>
       <button class="reel rv" data-src="assets/video/corridor.mp4" data-title="Striding" aria-label="Play film: Striding">
-        <div class="media"><img src="assets/video/corridor.jpg" alt="" loading="lazy"><video data-src="assets/video/corridor.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+        <div class="media"><img class="fill" src="assets/video/corridor.jpg" alt="" aria-hidden="true" loading="lazy"><img src="assets/video/corridor.jpg" alt="" loading="lazy"><video data-src="assets/video/corridor.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Striding</b></div></div>
       </button>
       <button class="reel rv" data-src="assets/video/crimson.mp4" data-title="Crimson" aria-label="Play film: Crimson">
-        <div class="media"><img src="assets/video/crimson.jpg" alt="" loading="lazy"><video data-src="assets/video/crimson.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
+        <div class="media"><img class="fill" src="assets/video/crimson.jpg" alt="" aria-hidden="true" loading="lazy"><img src="assets/video/crimson.jpg" alt="" loading="lazy"><video data-src="assets/video/crimson.mp4" muted loop playsinline preload="none"></video><span class="shine"></span>
           <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <div class="meta"><b>Crimson</b></div></div>
       </button>
@@ -421,6 +429,7 @@ h1,h2,h3,p{margin:0}
   const moveBar = b => { fmtBar.style.width = b.offsetWidth + 'px'; fmtBar.style.transform = `translateX(${b.offsetLeft}px)`; };
   const setFmt = fmt => {
     fmtBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.fmt === fmt ? 'true' : 'false'));
+    document.querySelector('.reels').dataset.fmt = fmt;
     moveBar(fmtBtns.find(b => b.dataset.fmt === fmt));
     document.querySelectorAll('.reel .media').forEach(m => {
       const from = m.offsetHeight, to = m.offsetWidth / RATIO[fmt];
